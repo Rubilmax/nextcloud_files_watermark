@@ -5,13 +5,13 @@
 
 # Watermarked shares
 
-Watermarked shares (`files_watermark`) is a standalone app for Nextcloud 34. It adds a compact section to the standard Files sharing sidebar for PDF files. A user can create an ordinary public link either to the original PDF (when watermark text is blank) or to a rasterized derivative saved beside it. Compatibility is deliberately bounded to Nextcloud 34 so later server majors can be tested before they are advertised.
+Watermarked shares (`files_watermark`) is a standalone app for Nextcloud 35. It adds a compact section to the standard Files sharing sidebar for PDF files. A user can create an ordinary public link either to the original PDF (when watermark text is blank) or to a rasterized derivative saved beside it. Compatibility is deliberately bounded to Nextcloud 34–35 so later server majors can be tested before they are advertised.
 
 The visible watermark is baked into full-page RGB JPEG pixels with randomized spacing, position, and opacity, plus a blurred layer and optional distortion. It is a best-effort deterrent, not a guarantee against reconstruction, screenshots, inpainting, heavy image transformations, or other AI-assisted removal.
 
 ## Requirements
 
-- Nextcloud 34 with `files_sharing` enabled
+- Nextcloud 34 or 35 with `files_sharing` enabled
 - PHP 8.2–8.5 with the `intl` and `mbstring` extensions and `proc_open` enabled
 - Python 3.10 or newer available locally
 - PyMuPDF `>=1.28.0,<1.29.0` under AGPL, plus NumPy and Pillow, for visible rasterization
@@ -79,7 +79,7 @@ Replace `www-data` if PHP runs under a different account.
 Do not install Python interactively in a running container: those changes disappear when the container is replaced. Instead, extend the same Nextcloud image variant used by the deployment and bake the renderer into a reproducible image. For example, create `Dockerfile.nextcloud` next to the deployment's Compose file:
 
 ```dockerfile
-FROM nextcloud:34-apache
+FROM nextcloud:35-apache
 
 RUN apt-get update \
 	&& apt-get install -y --no-install-recommends python3 python3-venv \
@@ -90,7 +90,7 @@ RUN apt-get update \
 	&& rm -rf /var/lib/apt/lists/*
 ```
 
-Change the `FROM` line if the deployment uses another Debian-based Nextcloud variant, such as `nextcloud:34-fpm`. Then build that Dockerfile from the existing Compose service, retaining its current volumes, environment, networks, and database configuration:
+Change the `FROM` line if the deployment uses another Debian-based Nextcloud variant, such as `nextcloud:35-fpm`. Then build that Dockerfile from the existing Compose service, retaining its current volumes, environment, networks, and database configuration:
 
 ```yaml
 services:
@@ -98,7 +98,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.nextcloud
-    image: local/nextcloud-files-watermark:34
+    image: local/nextcloud-files-watermark:35
 ```
 
 Build and replace the Nextcloud container, then configure the absolute in-image path:
@@ -192,7 +192,7 @@ The endpoint is authenticated, CSRF-protected, and limited to five requests per 
 
 ## Development
 
-Frontend development follows the Nextcloud 34 toolchain and requires Node.js 24 with npm 11.
+Frontend development follows the Nextcloud 35 toolchain and requires Node.js 24 with npm 11.
 
 ```sh
 composer install
@@ -212,4 +212,4 @@ python3.10 -m venv .venv
 .venv/bin/pytest tests/python
 ```
 
-For an installed Nextcloud development server, also run `php occ setupchecks` and exercise the integration cases against local, remote, and encrypted storage. Nextcloud's old `app:check-code` command has been obsolete since Nextcloud 21; PHPStan and the Nextcloud 34 OCP package provide the relevant static API checks here.
+For an installed Nextcloud development server, also run `php occ setupchecks` and exercise the integration cases against local, remote, and encrypted storage. Nextcloud's old `app:check-code` command has been obsolete since Nextcloud 21; PHPStan and the Nextcloud 35 OCP package provide the relevant static API checks here.

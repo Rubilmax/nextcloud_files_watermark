@@ -1,6 +1,6 @@
 {
 	"name": "files_watermark",
-	"version": "0.2.3",
+	"version": "0.2.4",
 	"private": true,
 	"license": "AGPL-3.0-or-later",
 	"scripts": {
@@ -40,7 +40,10 @@
 		"webpack-cli": "^6.0.1"
 	},
 	"overrides": {
-		"uuid": "^11.1.1"
+		"uuid": "^11.1.1",
+		"webdav": {
+			"minimatch": "11.0.1"
+		}
 	},
 	"engines": {
 		"node": "^24.0.0",

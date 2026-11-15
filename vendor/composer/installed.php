@@ -3,7 +3,7 @@
         'name' => 'nextcloud/files_watermark',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => 'feb8bc9d7e85cd94cea16b49d14f41d27a644f8b',
+        'reference' => '1ec7f2e6d7048f11f36d580556d4bfcc70f11ddb',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -13,7 +13,7 @@
         'nextcloud/files_watermark' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => 'feb8bc9d7e85cd94cea16b49d14f41d27a644f8b',
+            'reference' => '1ec7f2e6d7048f11f36d580556d4bfcc70f11ddb',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
